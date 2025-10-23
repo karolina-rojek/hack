@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Xero Research Library — Prototype</title>
+    <style>
+      :root {
+        --xero-blue: #0077c8;
+        --xero-blue-600: #0062a3;
+        --xero-blue-050: #e6f4fb;
+        --xero-sky: #29abe2;
+        --ink-900: #1f2937;
+        --ink-700: #374151;
+        --ink-600: #4b5563;
+        --ink-500: #6b7280;
+        --ink-300: #d1d5db;
+        --ink-200: #e5e7eb;
+        --ink-100: #f3f4f6;
+        --white: #ffffff;
+        --bg: #f7fafc;
+        --shadow: 0 1px 2px rgba(0,0,0,0.06), 0 4px 8px rgba(0,0,0,0.06);
+        --radius: 10px;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        color: var(--ink-900);
+        background: var(--bg);
+      }
+      .app {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 16px;
+        background: var(--white);
+        border-bottom: 1px solid var(--ink-200);
+      }
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        color: var(--xero-blue);
+      }
+      .logo-mark {
+        width: 32px; height: 32px; border-radius: 50%;
+        background: var(--xero-blue);
+        display: grid; place-items: center;
+        color: #fff; font-weight: 800;
+      }
+      .search {
+        flex: 1;
+        position: relative;
+      }
+      .search input {
+        width: 100%;
+        padding: 10px 14px 10px 36px;
+        border: 1px solid var(--ink-200);
+        border-radius: 999px;
+        outline: none;
+        background: var(--ink-100);
+      }
+      .search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--ink-500); }
+
+      .content {
+        display: grid;
+        grid-template-columns: 300px 1fr 380px;
+        gap: 16px;
+        padding: 16px;
+        height: calc(100vh - 66px - 40px);
+      }
+      .panel {
+        background: var(--white);
+        border: 1px solid var(--ink-200);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .panel h3 {
+        margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--ink-200);
+        font-size: 14px; font-weight: 700; color: var(--ink-700);
+        background: var(--xero-blue-050);
+      }
+      .panel-body { padding: 12px; overflow: auto; }
+
+      .filters .group { margin-bottom: 12px; }
+      .filters .group label { display: block; font-size: 12px; color: var(--ink-600); margin-bottom: 6px; }
+      .filters input[type="text"], .filters input[type="date"], .filters select {
+        width: 100%; padding: 8px 10px; border: 1px solid var(--ink-200); border-radius: 8px; outline: none;
+        background: #fff;
+      }
+      .chips {
+        display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border: 1px dashed var(--ink-300);
+        border-radius: 8px; padding: 6px; min-height: 42px;
+      }
+      .chip { background: var(--xero-blue-050); color: var(--xero-blue); border: 1px solid #cfeaf8; padding: 6px 8px; border-radius: 999px; font-size: 12px; display: inline-flex; gap: 6px; align-items: center; }
+      .chip button { border: none; background: transparent; color: var(--xero-blue); cursor: pointer; }
+      .chip-input { border: none; outline: none; min-width: 80px; }
+
+      .toolbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--ink-200); }
+      .count { font-size: 12px; color: var(--ink-600); }
+      .reset-btn { background: transparent; border: 1px solid var(--ink-300); color: var(--ink-700); padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+      .reset-btn:hover { background: var(--ink-100); }
+
+      table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      thead th { position: sticky; top: 0; background: var(--white); z-index: 1; border-bottom: 1px solid var(--ink-200); text-align: left; padding: 8px; color: var(--ink-600); }
+      tbody tr { border-bottom: 1px solid var(--ink-100); }
+      tbody tr:nth-child(even) { background: #fafafa; }
+      tbody td { padding: 8px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; max-width: 220px; }
+      tbody tr:hover { background: #f1f8fd; }
+      .link-icon { color: var(--xero-blue); text-decoration: none; font-weight: 700; }
+
+      .prompt {
+        display: flex; flex-direction: column; height: 100%;
+      }
+      .prompt .panel-body { display: flex; flex-direction: column; gap: 8px; }
+      .prompt textarea {
+        width: 100%; height: 100%; resize: none; border: 1px solid var(--ink-200); border-radius: 8px;
+        padding: 12px; font-size: 13px; line-height: 1.5; outline: none; background: #fcfeff;
+        transition: opacity .25s ease;
+      }
+      .prompt .copy {
+        align-self: flex-end; display: inline-flex; align-items: center; gap: 8px;
+        background: var(--xero-blue); color: #fff; border: none; border-radius: 8px; padding: 8px 10px; cursor: pointer;
+      }
+      .prompt .copy:hover { background: var(--xero-blue-600); }
+
+      footer { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 12px; background: var(--white); border-top: 1px solid var(--ink-200); font-size: 12px; color: var(--ink-600); }
+      footer a { color: var(--xero-blue); text-decoration: none; }
+
+      .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+      .b-completed { background: #e6f7ed; color: #0f9150; border: 1px solid #c4ebd6; }
+      .b-progress  { background: #fff8e6; color: #946200; border: 1px solid #f3e2b8; }
+      .b-planned   { background: #e8f1ff; color: #1e5fb7; border: 1px solid #cddffa; }
+      .b-archived  { background: #f4f4f5; color: #6b7280; border: 1px solid #e5e7eb; }
+      .b-cancelled { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div class="logo" title="Xero Research Library">
+          <div class="logo-mark">X</div>
+          <div>Xero Research Library</div>
+        </div>
+        <div class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/></svg>
+          <input id="globalSearch" type="text" placeholder="Search titles, tags, owners…" />
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Left: Filters -->
+        <aside class="panel filters">
+          <h3>Filters</h3>
+          <div class="panel-body">
+            <div class="group">
+              <label>Date range</label>
+              <div style="display:flex; gap:8px">
+                <input type="date" id="dateFrom" />
+                <input type="date" id="dateTo" />
+              </div>
+            </div>
+            <div class="group">
+              <label>Research status</label>
+              <select id="status" multiple size="5"></select>
+            </div>
+            <div class="group">
+              <label>AB / SB</label>
+              <select id="abSb" multiple size="5"></select>
+            </div>
+            <div class="group">
+              <label>Region</label>
+              <select id="region" multiple size="5"></select>
+            </div>
+            <div class="group">
+              <label>Title</label>
+              <input type="text" id="title" placeholder="e.g. Payroll setup" />
+            </div>
+            <div class="group">
+              <label>Owner</label>
+              <input type="text" id="owner" placeholder="e.g. Lina Roj" />
+            </div>
+            <div class="group">
+              <label>Role</label>
+              <select id="role" multiple size="6"></select>
+            </div>
+            <div class="group">
+              <label>Xero Product</label>
+              <select id="product" multiple size="10"></select>
+            </div>
+            <div class="group">
+              <label>Who requested</label>
+              <select id="requester" multiple size="7"></select>
+            </div>
+            <div class="group">
+              <label>Product owner</label>
+              <input type="text" id="productOwner" placeholder="e.g. Fiona Smith" />
+            </div>
+            <div class="group">
+              <label>Portfolio</label>
+              <select id="portfolio" multiple size="5"></select>
+            </div>
+            <div class="group">
+              <label>Tags (press Enter to add)</label>
+              <div class="chips" id="tags">
+                <input class="chip-input" id="tagInput" placeholder="onboarding, retention…" />
+              </div>
+            </div>
+            <div class="group">
+              <label>Research method</label>
+              <select id="method" multiple size="9"></select>
+            </div>
+            <div class="group">
+              <label>Research goal</label>
+              <select id="goal" multiple size="6"></select>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center: Table -->
+        <section class="panel">
+          <div class="toolbar">
+            <div class="count" id="count">Showing 0 reports matching your filters</div>
+            <button class="reset-btn" id="reset">Reset filters</button>
+          </div>
+          <div class="panel-body" style="overflow:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="min-width: 105px;">Date</th>
+                  <th>Status</th>
+                  <th>AB/SB</th>
+                  <th>Region</th>
+                  <th style="min-width: 280px;">Title</th>
+                  <th>Owner</th>
+                  <th>Role</th>
+                  <th>Product</th>
+                  <th>Requester</th>
+                  <th>Product Owner</th>
+                  <th>Portfolio</th>
+                  <th style="min-width: 220px;">Tags</th>
+                  <th>Method</th>
+                  <th>Goal</th>
+                  <th>Link</th>
+                </tr>
+              </thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Right: Prompt -->
+        <aside class="panel prompt">
+          <h3>Generated NotebookLM Prompt</h3>
+          <div class="panel-body">
+            <button class="copy" id="copyBtn" title="Copy to clipboard">Copy prompt</button>
+            <textarea id="prompt" readonly></textarea>
+          </div>
+        </aside>
+      </main>
+
+      <footer>
+        <span>Can’t find what you need? Visit</span>
+        <a href="#" onclick="return false;" title="Open Slack">#research-and-insights-at-xero</a>
+        <span>on Slack.</span>
+      </footer>
+    </div>
+
+    <script>
+      // ——— Dataset seeders ———
+      const STATUSES = ["Planned","In progress","Completed","Archived","Cancelled"];
+      const ABSB = ["Accountant/Bookkeeper","Small Business","Both","Internal/Staff","Other"];
+      const REGIONS = ["UK","AU","NZ","US","Global"];
+      const ROLES = ["Researcher","Designer","Product Manager","Marketer","Analyst","Other"];
+      const PRODUCTS = ["Payroll","NOVA","Accounting","Bank Feeds","Reporting","Expenses","Invoicing","Projects","Practice Tools","Other"];
+      const REQUESTERS = ["Product","Design","Marketing","Research","Leadership","Partner Team","Other"];
+      const PORTFOLIOS = ["Small Business","Partners (ABs)","Platform & Ecosystem","AI/Data","Other"];
+      const METHODS = ["Interviews","Survey","Workshop","Usability Test","Diary Study","Field Study","Secondary Research","Data Analysis","Other"];
+      const GOALS = ["Understand user needs","Test a concept","Explore opportunity","Measure satisfaction","Validate assumptions","Other"];
+      const TAGS = ["onboarding","retention","automation","AI","compliance","pricing","user needs","JTBD","prototype testing","pain points","workflow","adoption","insights","feedback","usability"];
+
+      const OWNERS = ["Lina Roj","GiGi Chan","Courtney Hill","Maria Lewis","Allan Wong","Zoe Whitman","Ben Turner","Fiona Smith","Lisa Grant","Allan McKay","Sam Patel","Priya Shah","Zara Khan","Tom Wilson","Eva Park","Noah Lee","Maya Chen","Iris Cole","Leo Clark"];
+      const PRODUCT_OWNERS = ["Fiona Smith","Allan Wong","Lisa Grant","Ben Turner","N/A","Grace Taylor","Owen Wright","Harper Davis","Chloe King","Nora Reed","Joel Carter"];
+
+      const LINKS = ["Confluence","Slides","Miro","Dashboard","PDF","Notion","Figma","Excel"];
+
+      function randOf(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+      function sampleMany(arr, min=1, max=3){
+        const n = Math.floor(Math.random()*(max-min+1))+min;
+        const pool = [...arr];
+        const out = [];
+        for (let i=0;i<n && pool.length;i++) {
+          const idx = Math.floor(Math.random()*pool.length);
+          out.push(pool.splice(idx,1)[0]);
+        }
+        return out;
+      }
+      function dateBetween(start, end){
+        const s = new Date(start).getTime();
+        const e = new Date(end).getTime();
+        const t = s + Math.random()*(e-s);
+        const d = new Date(t);
+        return d.toISOString().slice(0,10);
+      }
+
+      function titleFor(product, goal){
+        const starts = {
+          "Understand user needs": ["Understanding","Mapping","Deep-dive on"],
+          "Test a concept": ["Concept test","Prototype feedback","Beta feedback"],
+          "Explore opportunity": ["Opportunity sizing","Exploring","Discovery on"],
+          "Measure satisfaction": ["Satisfaction survey","NPS insights","Experience benchmarking"],
+          "Validate assumptions": ["Assumption validation","Hypothesis check","Feasibility test"],
+          "Other": ["Insights on","Research notes on","Review of"]
+        };
+        const nouns = ["setup","workflows","automation","reporting","sync","mobile","retention","pricing","onboarding","AI usage","usability","compliance","data quality","navigation"];
+        const start = randOf(starts[goal]||starts["Other"]);
+        const noun = randOf(nouns);
+        return `${start} ${product} ${noun}`;
+      }
+
+      // Seed specific examples from the brief
+      const seedExamples = [
+        { date: "2025-04-15", status: "Completed", absb: "Small Business", region: "UK", title: "Understanding Payroll Setup Challenges", owner: "Lina Roj", role: "Researcher", product: "Payroll", requester: "Product", productOwner: "Fiona Smith", portfolio: "Small Business", tags: ["onboarding","compliance"], method: "Interviews", goal: "Understand user needs", link: "Confluence" },
+        { date: "2025-03-02", status: "Completed", absb: "Accountant/Bookkeeper", region: "AU", title: "Partner Portal Beta Feedback", owner: "GiGi Chan", role: "Designer", product: "Practice Tools", requester: "Partner Team", productOwner: "Allan Wong", portfolio: "Partners (ABs)", tags: ["feedback","usability"], method: "Workshop", goal: "Test a concept", link: "Slides" },
+        { date: "2024-12-12", status: "In progress", absb: "Both", region: "NZ", title: "NOVA Prototype Testing – Round 2", owner: "Courtney Hill", role: "Researcher", product: "NOVA", requester: "Research", productOwner: "Lisa Grant", portfolio: "AI/Data", tags: ["automation","insights"], method: "Usability Test", goal: "Validate assumptions", link: "Miro" },
+        { date: "2024-10-07", status: "Completed", absb: "Small Business", region: "UK", title: "Small Business Retention Insights", owner: "Maria Lewis", role: "Analyst", product: "Accounting", requester: "Marketing", productOwner: "Ben Turner", portfolio: "Small Business", tags: ["retention","pricing"], method: "Survey", goal: "Measure satisfaction", link: "Dashboard" },
+        { date: "2025-02-18", status: "Planned", absb: "Internal/Staff", region: "Global", title: "Internal AI Tool Adoption Study", owner: "Allan Wong", role: "Product Manager", product: "Other", requester: "Leadership", productOwner: "N/A", portfolio: "AI/Data", tags: ["automation","adoption"], method: "Interviews", goal: "Explore opportunity", link: "Confluence" },
+        { date: "2024-11-05", status: "Archived", absb: "Accountant/Bookkeeper", region: "US", title: "Bookkeepers’ Onboarding Journey", owner: "Zoe Whitman", role: "Researcher", product: "Other", requester: "Partner Team", productOwner: "N/A", portfolio: "Partners (ABs)", tags: ["onboarding","workflow"], method: "Field Study", goal: "Understand user needs", link: "PDF" },
+      ];
+
+      function generateReports(count){
+        const rows = [...seedExamples];
+        while (rows.length < count) {
+          const status = randOf(STATUSES);
+          const absb = randOf(ABSB);
+          const region = randOf(REGIONS);
+          const role = randOf(ROLES);
+          const product = randOf(PRODUCTS);
+          const requester = randOf(REQUESTERS);
+          const portfolio = randOf(PORTFOLIOS);
+          const method = randOf(METHODS);
+          const goal = randOf(GOALS);
+          const owner = randOf(OWNERS);
+          const productOwner = randOf(PRODUCT_OWNERS);
+          const date = dateBetween("2024-01-01","2025-06-30");
+          const tags = sampleMany(TAGS, 1, 3);
+          const link = randOf(LINKS);
+          const title = titleFor(product, goal);
+          rows.push({ date, status, absb, region, title, owner, role, product, requester, productOwner, portfolio, tags, method, goal, link });
+        }
+        return rows;
+      }
+
+      // ——— State & DOM refs ———
+      const state = {
+        reports: [],
+        filters: {
+          dateFrom: "",
+          dateTo: "",
+          status: [],
+          absb: [],
+          region: [],
+          title: "",
+          owner: "",
+          role: [],
+          product: [],
+          requester: [],
+          productOwner: "",
+          portfolio: [],
+          tags: [],
+          method: [],
+          goal: [],
+          globalSearch: "",
+        },
+      };
+
+      const els = {
+        tbody: document.getElementById('tbody'),
+        count: document.getElementById('count'),
+        prompt: document.getElementById('prompt'),
+        copyBtn: document.getElementById('copyBtn'),
+        reset: document.getElementById('reset'),
+        dateFrom: document.getElementById('dateFrom'),
+        dateTo: document.getElementById('dateTo'),
+        status: document.getElementById('status'),
+        abSb: document.getElementById('abSb'),
+        region: document.getElementById('region'),
+        title: document.getElementById('title'),
+        owner: document.getElementById('owner'),
+        role: document.getElementById('role'),
+        product: document.getElementById('product'),
+        requester: document.getElementById('requester'),
+        productOwner: document.getElementById('productOwner'),
+        portfolio: document.getElementById('portfolio'),
+        tagInput: document.getElementById('tagInput'),
+        tagsWrap: document.getElementById('tags'),
+        method: document.getElementById('method'),
+        goal: document.getElementById('goal'),
+        globalSearch: document.getElementById('globalSearch'),
+      };
+
+      function options(select, items){
+        select.innerHTML = items.map(v => `<option value="${v}">${v}</option>`).join('');
+      }
+
+      // ——— Rendering ———
+      function badgeFor(status){
+        const map = {
+          "Completed": "b-completed",
+          "In progress": "b-progress",
+          "Planned": "b-planned",
+          "Archived": "b-archived",
+          "Cancelled": "b-cancelled",
+        };
+        return `<span class="badge ${map[status]||''}">${status}</span>`;
+      }
+
+      function renderTable(rows){
+        els.tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td>${r.date}</td>
+            <td>${badgeFor(r.status)}</td>
+            <td>${r.absb}</td>
+            <td>${r.region}</td>
+            <td title="${r.title}">${r.title}</td>
+            <td>${r.owner}</td>
+            <td>${r.role}</td>
+            <td>${r.product}</td>
+            <td>${r.requester}</td>
+            <td>${r.productOwner}</td>
+            <td>${r.portfolio}</td>
+            <td title="${r.tags.join(', ')}">${r.tags.join(', ')}</td>
+            <td>${r.method}</td>
+            <td>${r.goal}</td>
+            <td><a class="link-icon" href="#" onclick="return false;" title="Open ${r.link}">↗</a></td>
+          </tr>
+        `).join('');
+      }
+
+      function renderCount(filtered){
+        els.count.textContent = `Showing ${filtered.length} reports matching your filters`;
+      }
+
+      function renderPrompt(filtered){
+        // Fade animation on update
+        els.prompt.style.opacity = 0.6;
+        const p = state.filters;
+        const fparts = [];
+        if (p.dateFrom || p.dateTo) fparts.push(`Date: ${p.dateFrom||'–'} to ${p.dateTo||'–'}`);
+        if (p.status.length) fparts.push(`Research status: ${p.status.join(', ')}`);
+        if (p.absb.length) fparts.push(`AB/SB: ${p.absb.join(', ')}`);
+        if (p.region.length) fparts.push(`Region: ${p.region.join(', ')}`);
+        if (p.title) fparts.push(`Title contains: "${p.title}"`);
+        if (p.owner) fparts.push(`Owner: ${p.owner}`);
+        if (p.role.length) fparts.push(`Role: ${p.role.join(', ')}`);
+        if (p.product.length) fparts.push(`Xero Product: ${p.product.join(', ')}`);
+        if (p.requester.length) fparts.push(`Who requested: ${p.requester.join(', ')}`);
+        if (p.productOwner) fparts.push(`Product owner: ${p.productOwner}`);
+        if (p.portfolio.length) fparts.push(`Portfolio: ${p.portfolio.join(', ')}`);
+        if (p.tags.length) fparts.push(`Tags: ${p.tags.join(', ')}`);
+        if (p.method.length) fparts.push(`Research method: ${p.method.join(', ')}`);
+        if (p.goal.length) fparts.push(`Research goal: ${p.goal.join(', ')}`);
+        if (p.globalSearch) fparts.push(`Global search: "${p.globalSearch}"`);
+
+        const focus = fparts.length ? fparts.map(v=>`- ${v}`).join('\n') : '- No filters selected (show overall insights)';
+        const body = `Serve as a conversational research assistant for Xero employees.
+Respond to user questions by finding and summarising relevant existing research and insights from the Xero_Research&Insights collection, especially regarding Xero users, their needs, pain points, and any other user-related insights.
+
+Focus on the following parameters:
+${focus}
+
+Use information only from this internal collection to ensure your answers are accurate and specific to Xero’s knowledge base.
+- If a question is unclear, ask for more details before answering.
+- Always list as many relevant resources as you can find.
+- Prioritise insights mentioned in two or more sources.
+- When answering based on only one source, state that clearly.
+- Always provide the sources and their dates.
+- If no relevant sources exist, direct the user to #research-and-insights-at-xero on Slack.`;
+
+        els.prompt.value = body;
+        // Smooth fade back
+        setTimeout(()=>{ els.prompt.style.opacity = 1; }, 120);
+      }
+
+      // ——— Filtering ———
+      function matchesText(hay, needle){ return hay.toLowerCase().includes(needle.toLowerCase()); }
+      function withinDate(d, from, to){
+        if (!from && !to) return true;
+        const t = new Date(d).getTime();
+        if (from && t < new Date(from).getTime()) return false;
+        if (to && t > new Date(to).getTime()) return false;
+        return true;
+      }
+
+      function applyFilters(){
+        const f = state.filters;
+        const rows = state.reports.filter(r => {
+          if (!withinDate(r.date, f.dateFrom, f.dateTo)) return false;
+          if (f.status.length && !f.status.includes(r.status)) return false;
+          if (f.absb.length && !f.absb.includes(r.absb)) return false;
+          if (f.region.length && !f.region.includes(r.region)) return false;
+          if (f.title && !matchesText(r.title, f.title)) return false;
+          if (f.owner && !matchesText(r.owner, f.owner)) return false;
+          if (f.role.length && !f.role.includes(r.role)) return false;
+          if (f.product.length && !f.product.includes(r.product)) return false;
+          if (f.requester.length && !f.requester.includes(r.requester)) return false;
+          if (f.productOwner && !matchesText(r.productOwner, f.productOwner)) return false;
+          if (f.portfolio.length && !f.portfolio.includes(r.portfolio)) return false;
+          if (f.tags.length && !f.tags.every(t => r.tags.map(x=>x.toLowerCase()).includes(t.toLowerCase()))) return false;
+          if (f.method.length && !f.method.includes(r.method)) return false;
+          if (f.goal.length && !f.goal.includes(r.goal)) return false;
+          if (f.globalSearch) {
+            const blob = `${r.title} ${r.owner} ${r.productOwner} ${r.tags.join(' ')} ${r.product} ${r.region}`.toLowerCase();
+            if (!blob.includes(f.globalSearch.toLowerCase())) return false;
+          }
+          return true;
+        });
+        renderTable(rows);
+        renderCount(rows);
+        renderPrompt(rows);
+      }
+
+      function selectedValues(select){
+        return [...select.options].filter(o=>o.selected).map(o=>o.value);
+      }
+
+      // ——— Events ———
+      function wireEvents(){
+        els.dateFrom.addEventListener('change', e => { state.filters.dateFrom = e.target.value; applyFilters(); });
+        els.dateTo.addEventListener('change', e => { state.filters.dateTo = e.target.value; applyFilters(); });
+        els.status.addEventListener('change', ()=>{ state.filters.status = selectedValues(els.status); applyFilters(); });
+        els.abSb.addEventListener('change', ()=>{ state.filters.absb = selectedValues(els.abSb); applyFilters(); });
+        els.region.addEventListener('change', ()=>{ state.filters.region = selectedValues(els.region); applyFilters(); });
+        els.title.addEventListener('input', e=>{ state.filters.title = e.target.value.trim(); applyFilters(); });
+        els.owner.addEventListener('input', e=>{ state.filters.owner = e.target.value.trim(); applyFilters(); });
+        els.role.addEventListener('change', ()=>{ state.filters.role = selectedValues(els.role); applyFilters(); });
+        els.product.addEventListener('change', ()=>{ state.filters.product = selectedValues(els.product); applyFilters(); });
+        els.requester.addEventListener('change', ()=>{ state.filters.requester = selectedValues(els.requester); applyFilters(); });
+        els.productOwner.addEventListener('input', e=>{ state.filters.productOwner = e.target.value.trim(); applyFilters(); });
+        els.portfolio.addEventListener('change', ()=>{ state.filters.portfolio = selectedValues(els.portfolio); applyFilters(); });
+        els.method.addEventListener('change', ()=>{ state.filters.method = selectedValues(els.method); applyFilters(); });
+        els.goal.addEventListener('change', ()=>{ state.filters.goal = selectedValues(els.goal); applyFilters(); });
+        els.globalSearch.addEventListener('input', e=>{ state.filters.globalSearch = e.target.value.trim(); applyFilters(); });
+
+        els.tagInput.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && e.target.value.trim()) {
+            e.preventDefault();
+            const v = e.target.value.trim();
+            if (!state.filters.tags.map(x=>x.toLowerCase()).includes(v.toLowerCase())) {
+              state.filters.tags.push(v);
+              addChip(v);
+              applyFilters();
+            }
+            e.target.value = '';
+          }
+        });
+
+        els.reset.addEventListener('click', () => {
+          // Reset filters
+          state.filters = { dateFrom: "", dateTo: "", status: [], absb: [], region: [], title: "", owner: "", role: [], product: [], requester: [], productOwner: "", portfolio: [], tags: [], method: [], goal: [], globalSearch: "" };
+          // Clear UI selections
+          [els.status, els.abSb, els.region, els.role, els.product, els.requester, els.portfolio, els.method, els.goal].forEach(sel => { [...sel.options].forEach(o=>o.selected=false); });
+          [els.dateFrom, els.dateTo, els.title, els.owner, els.productOwner, els.globalSearch].forEach(i => i.value = '');
+          // Clear chips
+          [...els.tagsWrap.querySelectorAll('.chip')].forEach(c=>c.remove());
+          els.tagInput.value = '';
+          applyFilters();
+        });
+
+        els.copyBtn.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(els.prompt.value); els.copyBtn.textContent = 'Copied!'; setTimeout(()=>els.copyBtn.textContent='Copy prompt', 1200); }
+          catch (e) { alert('Could not copy.'); }
+        });
+      }
+
+      function addChip(v){
+        const el = document.createElement('span');
+        el.className = 'chip';
+        el.innerHTML = `${v} <button aria-label="Remove">×</button>`;
+        el.querySelector('button').addEventListener('click', () => {
+          el.remove();
+          state.filters.tags = state.filters.tags.filter(t => t.toLowerCase() !== v.toLowerCase());
+          applyFilters();
+        });
+        els.tagsWrap.insertBefore(el, els.tagInput);
+      }
+
+      // ——— Init ———
+      function init(){
+        options(els.status, STATUSES);
+        options(els.abSb, ABSB);
+        options(els.region, REGIONS);
+        options(els.role, ROLES);
+        options(els.product, PRODUCTS);
+        options(els.requester, REQUESTERS);
+        options(els.portfolio, PORTFOLIOS);
+        options(els.method, METHODS);
+        options(els.goal, GOALS);
+
+        state.reports = generateReports(100);
+        wireEvents();
+        applyFilters();
+      }
+
+      init();
+    </script>
+  </body>
+</html>
+
