@@ -1,0 +1,423 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+
+  .rly-wrap {
+    font-family: 'DM Sans', sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+    color: var(--color-text-primary);
+  }
+
+  .rly-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .rly-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    letter-spacing: -1px;
+    color: var(--color-text-primary);
+    line-height: 1;
+  }
+
+  .rly-logo span {
+    font-style: italic;
+    color: #1D9E75;
+  }
+
+  .rly-tagline {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    font-weight: 300;
+    text-align: right;
+    max-width: 200px;
+    line-height: 1.5;
+  }
+
+  .rly-hero {
+    margin-bottom: 2.5rem;
+  }
+
+  .rly-hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    line-height: 1.3;
+    margin: 0 0 1rem;
+    max-width: 540px;
+  }
+
+  .rly-hero-title em {
+    font-style: italic;
+    color: #1D9E75;
+  }
+
+  .rly-hero-body {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    max-width: 560px;
+    font-weight: 300;
+    margin: 0;
+  }
+
+  .rly-section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #1D9E75;
+    margin-bottom: 1rem;
+  }
+
+  .rly-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .rly-card {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-lg);
+    padding: 1.25rem;
+    border: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .rly-card-icon {
+    font-size: 18px;
+    margin-bottom: 0.75rem;
+    display: block;
+    width: 36px;
+    height: 36px;
+    background: #E1F5EE;
+    border-radius: var(--border-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .rly-card h3 {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 0 0.5rem;
+    color: var(--color-text-primary);
+  }
+
+  .rly-card p {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin: 0;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .rly-divider {
+    height: 0.5px;
+    background: var(--color-border-tertiary);
+    margin: 2rem 0;
+  }
+
+  .rly-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .rly-col h4 {
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0 0 0.75rem;
+    color: var(--color-text-primary);
+  }
+
+  .rly-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .rly-col ul li {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    padding: 5px 0;
+    font-weight: 300;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.4;
+  }
+
+  .rly-col ul li:last-child {
+    border-bottom: none;
+  }
+
+  .rly-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #1D9E75;
+    flex-shrink: 0;
+  }
+
+  .rly-phases {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+
+  .rly-phase {
+    padding: 1rem 1.25rem;
+    border-right: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .rly-phase:last-child {
+    border-right: none;
+  }
+
+  .rly-phase.active {
+    background: #E1F5EE;
+  }
+
+  .rly-phase-num {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #0F6E56;
+    margin-bottom: 0.4rem;
+  }
+
+  .rly-phase h4 {
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0 0 0.4rem;
+    color: var(--color-text-primary);
+  }
+
+  .rly-phase p {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin: 0;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  .rly-pricing {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .rly-price-card {
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1.25rem;
+  }
+
+  .rly-price-card.featured {
+    border-color: #1D9E75;
+  }
+
+  .rly-price {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--color-text-primary);
+    margin: 0.5rem 0 0.25rem;
+  }
+
+  .rly-price span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--color-text-secondary);
+  }
+
+  .rly-price-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    margin: 0 0 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 10px;
+  }
+
+  .rly-price-desc {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin: 0;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  .rly-footer {
+    padding-top: 1.5rem;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .rly-footer-left {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--color-text-primary);
+  }
+
+  .rly-footer-left span {
+    font-style: italic;
+    color: #1D9E75;
+  }
+
+  .rly-footer-right {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    font-weight: 300;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  .rly-badge {
+    display: inline-block;
+    background: #E1F5EE;
+    color: #0F6E56;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 0.75rem;
+  }
+
+  @media (max-width: 520px) {
+    .rly-grid, .rly-two-col, .rly-pricing { grid-template-columns: 1fr; }
+    .rly-phases { grid-template-columns: 1fr; }
+    .rly-phase { border-right: none; border-bottom: 0.5px solid var(--color-border-tertiary); }
+    .rly-phase:last-child { border-bottom: none; }
+    .rly-header { flex-direction: column; gap: 0.5rem; }
+    .rly-tagline { text-align: left; }
+  }
+</style>
+
+<div class="rly-wrap">
+
+  <div class="rly-header">
+    <div class="rly-logo">Run<span>ly</span></div>
+    <div class="rly-tagline">Templates, frameworks and guidance for people who need to run great meetings</div>
+  </div>
+
+  <div class="rly-hero">
+    <div class="rly-section-label">The idea</div>
+    <p class="rly-hero-title">You're the expert in the room.<br><em>Now run it like one.</em></p>
+    <p class="rly-hero-body">Most professionals have deep knowledge and real expertise — but nobody taught them how to run a meeting, lead a workshop, or drive a decision session. Runly gives them everything they need to walk in prepared and confident. No theory. No two-hour videos. Just ready-to-use templates, frameworks, and a thinking partner who helps them make it their own.</p>
+  </div>
+
+  <div class="rly-divider"></div>
+
+  <div class="rly-section-label">What we do</div>
+  <div class="rly-grid">
+    <div class="rly-card">
+      <h3>Templates & frameworks</h3>
+      <p>A growing library of meeting templates — decision sessions, creative workshops, kickoffs, stand-ups, retrospectives — filtered by type, goal, and context. Browse and find what you need in seconds.</p>
+    </div>
+    <div class="rly-card">
+      <h3>Your thinking partner</h3>
+      <p>Before you walk in, talk it through. Our GPT acts like an experienced facilitator — asking smart questions, challenging your thinking, and helping you personalise everything to your real situation.</p>
+    </div>
+    <div class="rly-card">
+      <h3>Ready for any tool</h3>
+      <p>Templates work in Airtable, Google Sheets, Miro, and more. Integrated with tools like Gemini for meeting notes. Use what you already use.</p>
+    </div>
+    <div class="rly-card">
+      <h3>Built for non-native speakers</h3>
+      <p>English facilitation vocabulary, phrasing, and cultural context — so professionals across Europe can run workshops confidently in English-speaking environments.</p>
+    </div>
+  </div>
+
+  <div class="rly-divider"></div>
+
+  <div class="rly-section-label">Who it's for</div>
+  <div class="rly-two-col">
+    <div class="rly-col">
+      <h4>Primary audience</h4>
+      <ul>
+        <li><span class="rly-dot"></span>Individual contributors in tech & consulting</li>
+        <li><span class="rly-dot"></span>Designers & UX researchers</li>
+        <li><span class="rly-dot"></span>Product managers</li>
+        <li><span class="rly-dot"></span>In-house subject matter experts</li>
+        <li><span class="rly-dot"></span>Anyone who needs to run a meeting today</li>
+      </ul>
+    </div>
+    <div class="rly-col">
+      <h4>Their real goal</h4>
+      <ul>
+        <li><span class="rly-dot"></span>Feel prepared and confident</li>
+        <li><span class="rly-dot"></span>Demonstrate strategic thinking</li>
+        <li><span class="rly-dot"></span>Build influence and recognition</li>
+        <li><span class="rly-dot"></span>Advance their career</li>
+        <li><span class="rly-dot"></span>Unblock their organisation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rly-divider"></div>
+
+  <div class="rly-section-label">Roadmap</div>
+  <div class="rly-phases">
+    <div class="rly-phase active">
+      <div class="rly-phase-num">Phase 1 — Now</div>
+      <h4>Individual contributors</h4>
+      <p>UK launch. 30 templates. Growing to 100 within 6 months.</p>
+    </div>
+    <div class="rly-phase">
+      <div class="rly-phase-num">Phase 2</div>
+      <h4>Europe</h4>
+      <p>Expanding to non-native English speakers across Europe.</p>
+    </div>
+    <div class="rly-phase">
+      <div class="rly-phase-num">Phase 3</div>
+      <h4>Organisations</h4>
+      <p>Sell to companies. Help them organise facilitation knowledge at scale.</p>
+    </div>
+  </div>
+
+  <div class="rly-divider"></div>
+
+  <div class="rly-section-label">Pricing</div>
+  <div class="rly-pricing">
+    <div class="rly-price-card featured">
+      <div class="rly-price-label">Per template</div>
+      <div class="rly-price">£8–12 <span>one-off</span></div>
+      <p class="rly-price-desc">Full template with detailed scenario, facilitation notes, and GPT access. Buy only what you need.</p>
+    </div>
+    <div class="rly-price-card">
+      <div class="rly-price-label">Full access</div>
+      <div class="rly-price">£200 <span>/ month</span></div>
+      <p class="rly-price-desc">Unlimited templates, ongoing support, and deeper training for teams who want the full experience.</p>
+    </div>
+  </div>
+
+  <div class="rly-divider"></div>
+
+  <div class="rly-footer">
+    <div class="rly-footer-left">Run<span>ly</span></div>
+    <div class="rly-footer-right">
+      Launching October 2025 · UK-based<br>
+      Human collaboration, enabled.
+    </div>
+  </div>
+
+</div>
