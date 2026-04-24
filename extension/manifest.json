@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Żono, pamiętaj o mnie! 💍",
+  "version": "1.0.0",
+  "description": "Pilnuje, żeby mąż nie zapomniał o żonie podczas hackathonów i wspólnych projektów.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Żono, pamiętaj o mnie!"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html", "reminder.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

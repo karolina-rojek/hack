@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Żono, pamiętaj o mnie!</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 340px;
+      min-height: 420px;
+      background: linear-gradient(160deg, #1a0a2e, #2d1050);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #fff;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .logo { font-size: 28px; }
+
+    header h1 {
+      font-size: 16px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff6b9d, #c44dff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      font-size: 11px;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* Progress bar */
+    .progress-section {
+      background: rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .progress-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ff6b9d;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      background: linear-gradient(90deg, #ff6b9d, #c44dff);
+      transition: width 0.5s ease;
+    }
+
+    .bar-fill.danger { background: linear-gradient(90deg, #ff4444, #ff6b9d); }
+
+    .remaining {
+      margin-top: 8px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      text-align: right;
+    }
+
+    /* Status badge */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .status-badge.ok {
+      background: rgba(80, 200, 120, 0.15);
+      border: 1px solid rgba(80, 200, 120, 0.3);
+      color: #50c878;
+    }
+
+    .status-badge.blocked {
+      background: rgba(255, 68, 68, 0.15);
+      border: 1px solid rgba(255, 68, 68, 0.3);
+      color: #ff6b6b;
+    }
+
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: blink 1.4s infinite;
+    }
+
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    /* Gifts */
+    .gifts-section h2 {
+      font-size: 13px;
+      color: #c44dff;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+    }
+
+    .gift-card {
+      background: rgba(196, 77, 255, 0.08);
+      border: 1px solid rgba(196, 77, 255, 0.2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .gift-cat {
+      font-size: 10px;
+      font-weight: 700;
+      color: #c44dff;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 3px;
+    }
+
+    .gift-name {
+      font-size: 13px;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.4;
+    }
+
+    /* Pin config */
+    .pin-section {
+      margin-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 14px;
+    }
+
+    .pin-section h3 {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 8px;
+    }
+
+    .pin-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pin-input {
+      flex: 1;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      color: #fff;
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .pin-input::placeholder { color: rgba(255,255,255,0.3); }
+
+    .pin-btn {
+      background: linear-gradient(135deg, #ff6b9d, #c44dff);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .pin-btn:hover { opacity: 0.85; }
+
+    .msg {
+      font-size: 11px;
+      color: #50c878;
+      margin-top: 6px;
+      min-height: 16px;
+    }
+
+    .refresh-btn {
+      display: block;
+      width: 100%;
+      margin-top: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      color: rgba(255,255,255,0.5);
+      font-size: 12px;
+      padding: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .refresh-btn:hover {
+      background: rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.8);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="logo">💍</span>
+    <div>
+      <h1>Żono, pamiętaj o mnie!</h1>
+      <p>Limit 5h kontaktu dziennie</p>
+    </div>
+  </header>
+
+  <div class="progress-section">
+    <div class="progress-header">
+      <span class="progress-label">Czas dziś</span>
+      <span class="progress-value" id="time-used">—</span>
+    </div>
+    <div class="bar-track">
+      <div class="bar-fill" id="bar" style="width:0%"></div>
+    </div>
+    <div class="remaining" id="remaining">Ładowanie…</div>
+  </div>
+
+  <div>
+    <span class="status-badge ok" id="status-badge">
+      <span class="status-dot"></span>
+      <span id="status-text">Sprawdzam…</span>
+    </span>
+  </div>
+
+  <div class="gifts-section">
+    <h2>💝 Pomysły na prezenty</h2>
+    <div id="gifts-container">
+      <div class="gift-card"><div class="gift-name">Ładuję...</div></div>
+    </div>
+  </div>
+
+  <div class="pin-section">
+    <h3>🔑 Hasło resetujące (ustawia żona)</h3>
+    <div class="pin-row">
+      <input class="pin-input" type="password" id="pin-input" placeholder="Nowe hasło" maxlength="20" />
+      <button class="pin-btn" id="pin-btn">Zapisz</button>
+    </div>
+    <div class="msg" id="pin-msg"></div>
+  </div>
+
+  <button class="refresh-btn" id="refresh-btn">↻ Odśwież</button>
+
+  <script src="gifts.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

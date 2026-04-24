@@ -1,0 +1,85 @@
+#wife-reminder-banner {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  max-width: 360px;
+  background: linear-gradient(135deg, #ff6b9d, #c44dff);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(196, 77, 255, 0.4);
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  animation: wrb-slide-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+#wife-reminder-banner.wrb-hide {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.wrb-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.wrb-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.wrb-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.wrb-text strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.wrb-text em {
+  font-style: normal;
+  opacity: 0.92;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wrb-close {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  color: #fff;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.wrb-close:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+@keyframes wrb-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

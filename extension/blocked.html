@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Czas na żonę! 💍</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a0a2e 0%, #2d1050 50%, #1a0a2e 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 24px;
+      animation: float-up linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes float-up {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      padding: 48px 40px;
+      max-width: 560px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+      position: relative;
+      z-index: 10;
+    }
+
+    .emoji-big {
+      font-size: 72px;
+      margin-bottom: 16px;
+      display: block;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ff6b9d, #c44dff, #ff6b9d);
+      background-size: 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s linear infinite;
+      margin-bottom: 12px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0%; }
+      100% { background-position: 200%; }
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .timer-section {
+      background: rgba(255, 107, 157, 0.15);
+      border: 1px solid rgba(255, 107, 157, 0.3);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+
+    .timer-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 8px;
+    }
+
+    .timer-value {
+      font-size: 40px;
+      font-weight: 900;
+      color: #ff6b9d;
+    }
+
+    .gifts-section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #c44dff;
+      margin-bottom: 16px;
+    }
+
+    .gift-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gift-item {
+      background: rgba(196, 77, 255, 0.1);
+      border: 1px solid rgba(196, 77, 255, 0.25);
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-align: left;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .gift-cat {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #c44dff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .gift-name {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .reset-btn {
+      margin-top: 28px;
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 12px;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .reset-btn:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    #countdown {
+      margin-top: 12px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+  </style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="card">
+  <span class="emoji-big">💍</span>
+  <h1>Dosyć kodowania na dziś!</h1>
+  <p class="subtitle">
+    Spędziłeś dziś już <strong>5 godzin</strong> na aplikacjach i projektach.<br>
+    Twoja żona czeka. Czas na chwilę dla niej! 🌹
+  </p>
+
+  <div class="timer-section">
+    <div class="timer-label">Dostęp zostanie przywrócony za</div>
+    <div class="timer-value" id="countdown-val">—</div>
+    <div id="countdown">(o północy zegar resetuje się)</div>
+  </div>
+
+  <div class="gifts-section">
+    <h2>💝 Pomysły jak to naprawić</h2>
+    <ul class="gift-list" id="gift-list">
+      <li class="gift-item"><span class="gift-name">Ładuję pomysły...</span></li>
+    </ul>
+  </div>
+
+  <button class="reset-btn" id="reset-btn" title="Tylko dla żon posiadających kod dostępu">
+    🔑 Resetuj dzienny limit (hasło wymagane)
+  </button>
+</div>
+
+<script src="gifts.js"></script>
+<script>
+  // Floating hearts
+  const heartsContainer = document.getElementById("hearts");
+  const EMOJIS = ["💕","💖","💗","💝","💞","🌹","💐","🥰"];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (6 + Math.random() * 10) + "s";
+    h.style.animationDelay = (Math.random() * 8) + "s";
+    h.style.fontSize = (16 + Math.random() * 20) + "px";
+    heartsContainer.appendChild(h);
+  }
+
+  // Gifts
+  function renderGifts() {
+    const gifts = getMultipleGifts(3);
+    const list = document.getElementById("gift-list");
+    list.innerHTML = gifts.map(g => `
+      <li class="gift-item">
+        <div>
+          <div class="gift-cat">${g.category}</div>
+          <div class="gift-name">${g.gift}</div>
+        </div>
+      </li>
+    `).join("");
+  }
+  renderGifts();
+
+  // Countdown to midnight
+  function updateCountdown() {
+    const now = new Date();
+    const midnight = new Date(now);
+    midnight.setHours(24, 0, 0, 0);
+    const diff = midnight - now;
+    const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+    const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+    const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+    document.getElementById("countdown-val").textContent = `${h}:${m}:${s}`;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Reset button (requires a simple pin — wives set it in the popup)
+  document.getElementById("reset-btn").addEventListener("click", () => {
+    const pin = prompt("Podaj hasło resetujące (ustalone przez żonę):");
+    chrome.storage.local.get("resetPin", ({ resetPin }) => {
+      if (!resetPin) {
+        alert("Brak hasła skonfigurowanego. Skontaktuj się z żoną 😊");
+        return;
+      }
+      if (pin === resetPin) {
+        chrome.runtime.sendMessage({ type: "RESET_TODAY" }, () => {
+          window.history.back();
+        });
+      } else {
+        alert("Złe hasło! Zapytaj żonę 💕");
+      }
+    });
+  });
+</script>
+</body>
+</html>
